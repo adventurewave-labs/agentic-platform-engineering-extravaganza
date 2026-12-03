@@ -920,6 +920,10 @@
     "en": "rendered by platform/northwind.provisioners.yaml",
     "es": "renderizado por platform/northwind.provisioners.yaml"
   },
+  "t228": {
+    "en": "Policy-Governed Kubernetes case study",
+    "es": "Caso de estudio: Kubernetes gobernado por políticas (en inglés)"
+  },
   "_dynamic": {
     "_note": "Strings the page builds in JavaScript. Policy ids stay as-is; the prose around them is translated.",
     "pg": {
