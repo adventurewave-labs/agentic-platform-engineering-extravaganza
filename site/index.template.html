@@ -1021,12 +1021,26 @@ footer a{color:var(--muted)}
 </script>
 
 </style>
+<link rel="stylesheet" href="assets/platform-showcase.css">
 </head>
 <body>
 
 <nav><div class="wrap">
-  <div class="brand">&#11041; agentic<i>&#183;</i>platform<i>&#183;</i>engineering</div>
-  <div class="navlinks">
+  <div class="brand">&#11041; agentic<i>&#183;</i><wbr>platform<i>&#183;</i><wbr>engineering</div>
+  <div class="navbtns">
+    <!-- The page ships in two languages. Terminal output is deliberately not one
+         of the things that changes -- see site/i18n.es.json for why. -->
+    <div class="langsw" role="group" aria-label="Language / Idioma">
+      <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
+    </div>
+    <a class="ghbtn" href="https://codespaces.new/adventurewave-labs/agentic-platform-engineering-extravaganza?quickstart=1">Codespaces</a>
+    <a class="ghbtn" href="https://github.com/adventurewave-labs/agentic-platform-engineering-extravaganza">GitHub &#8599;</a>
+  </div>
+  <button type="button" class="platform-menu" id="platformMenu" aria-controls="platformNavLinks" aria-expanded="false" hidden>
+    <span data-i18n="proof_menu">Sections</span><span class="platform-menu-icon" aria-hidden="true"></span>
+  </button>
+  <div class="navlinks" id="platformNavLinks">
     <a data-i18n="t002" href="#demo">Demo</a>
     <a data-i18n="t003" href="#architecture">Architecture</a>
     <a data-i18n="t004" href="#policy">Policy gate</a>
@@ -1038,19 +1052,9 @@ footer a{color:var(--muted)}
     <a data-i18n="t010" href="#quickstart">Quickstart</a>
     <a data-i18n="t011" href="#real">Reproducibility</a>
   </div>
-  <div class="navbtns">
-    <!-- The page ships in two languages. Terminal output is deliberately not one
-         of the things that changes -- see site/i18n.es.json for why. -->
-    <div class="langsw" role="group" aria-label="Language / Idioma">
-      <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
-      <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
-    </div>
-    <a class="ghbtn" href="https://codespaces.new/adventurewave-labs/agentic-platform-engineering-extravaganza?quickstart=1">Codespaces</a>
-    <a class="ghbtn" href="https://github.com/adventurewave-labs/agentic-platform-engineering-extravaganza">GitHub &#8599;</a>
-  </div>
 </div></nav>
 
-<header class="hero"><div class="wrap">
+<header class="hero"><div class="wrap platform-hero">
   <div class="tags">
     <span data-i18n="t012" class="tag on">Real OPA</span>
     <span data-i18n="t013" class="tag on">Real score-k8s</span>
@@ -1059,6 +1063,23 @@ footer a{color:var(--muted)}
     <span data-i18n="t016" class="tag">No cluster &#183; No API key</span>
   </div>
   <h1 data-i18n="t017">Agentic platform engineering, <span class="g">with the platform still in charge</span>.</h1>
+  <aside class="proof" aria-labelledby="proofTitle">
+    <h2 id="proofTitle" data-i18n="proof_title">Recorded policy results</h2>
+    <div class="proof-endpoints">
+    <div class="stat"><div class="n red">42</div><div data-i18n="t022" class="k">policy violations with no platform in the way</div></div>
+    <div class="stat"><div class="n green">0</div><div data-i18n="t023" class="k">after the golden path, in 3 real iterations</div></div>
+    </div>
+    <div class="proof-interactive" id="proofInteractive" hidden>
+      <div class="proof-cells" id="proofCells" aria-hidden="true"></div>
+      <p class="proof-status" id="proofStatus" role="status"></p>
+      <div class="proof-controls">
+        <button type="button" data-proof-stage="raw"><span data-i18n="proof_raw">No platform</span><b></b></button>
+        <button type="button" data-proof-stage="pci"><span data-i18n="proof_manual">Manual controls</span><b></b></button>
+        <button type="button" data-proof-stage="golden"><span data-i18n="proof_golden">Golden path</span><b></b></button>
+      </div>
+      <a class="proof-link" href="#pgSteps"><span data-i18n="proof_findings">Explore the policy findings</span> <span aria-hidden="true">↘</span></a>
+    </div>
+  </aside>
   <p data-i18n="t018" class="lede">
     A working, end-to-end demonstration built entirely on free, open-source tooling. One request &mdash;
     <em>"a PCI-scope payments service with a Postgres database, EU residency, staging and prod"</em> &mdash;
@@ -1075,8 +1096,6 @@ footer a{color:var(--muted)}
   </div>
 
   <div class="stats">
-    <div class="stat"><div class="n red">42</div><div data-i18n="t022" class="k">policy violations with no platform in the way</div></div>
-    <div class="stat"><div class="n green">0</div><div data-i18n="t023" class="k">after the golden path, in 3 real iterations</div></div>
     <div class="stat"><div class="n amber">11 d</div><div data-i18n="t024" class="k">the illustrative ticket trail this replaces, across 6 teams</div></div>
     <div class="stat"><div class="n violet">$602</div><div data-i18n="t025" class="k">per month the FinOps gate caught, on one service</div></div>
     <div class="stat"><div class="n cyan">0</div><div data-i18n="t026" class="k">cluster mutations any agent is able to perform</div></div>
@@ -1177,7 +1196,6 @@ footer a{color:var(--muted)}
     <rect x="264" y="188" width="160" height="44" class="bx2"/>
     <text data-i18n="t061" x="276" y="206" class="t" style="font-size:12px">Authorization</text>
     <text data-i18n="t062" x="276" y="221" class="st">12 actions &#183; filtered</text>
-    <text x="264" y="252" class="st" style="fill:#4ade80">MCP 2025-06-18 &#183; stdio + HTTP</text>
     <path class="ln" d="M442,152 L500,152"/>
 
     <text data-i18n="t063" x="505" y="26" class="lb">RENDER</text>
@@ -1817,12 +1835,75 @@ const meterEl = document.getElementById('pgMeter');
 document.getElementById('pgCmd').textContent = '$ ' + PG.gateCommand;
 let level = 0;
 
+const proofCells = document.getElementById('proofCells');
+const proofStatus = document.getElementById('proofStatus');
+const proofButtons = document.querySelectorAll('[data-proof-stage]');
+const totalDenials = PG.stages[0].denyCount;
+
+for (let i = 0; i < totalDenials; i += 1) {
+  proofCells.appendChild(document.createElement('span'));
+}
+
+proofButtons.forEach(function (button) {
+  const index = PG.stages.findIndex(function (stage) {
+    return stage.key === button.dataset.proofStage;
+  });
+  button.querySelector('b').textContent = PG.stages[index].denyCount;
+  button.addEventListener('click', function () {
+    level = index;
+    render();
+  });
+});
+
+function renderProof(stage) {
+  const count = stage.denyCount;
+  const message = count === 1
+    ? t('proof.single', '1 recorded denial')
+    : fmt(t('proof.count', '{count} recorded denials'), { count: count });
+
+  proofStatus.textContent = message;
+  proofCells.classList.toggle('is-clear', count === 0);
+  Array.from(proofCells.children).forEach(function (cell, i) {
+    cell.classList.toggle('is-denied', i < count);
+  });
+  proofButtons.forEach(function (button) {
+    button.setAttribute('aria-pressed', String(button.dataset.proofStage === stage.key));
+  });
+}
+
+const platformMenu = document.getElementById('platformMenu');
+const platformNavLinks = document.getElementById('platformNavLinks');
+
+function setPlatformMenu(open) {
+  platformMenu.setAttribute('aria-expanded', String(open));
+  platformNavLinks.classList.toggle('is-open', open);
+}
+
+platformMenu.addEventListener('click', function () {
+  setPlatformMenu(platformMenu.getAttribute('aria-expanded') !== 'true');
+});
+platformNavLinks.addEventListener('click', function (event) {
+  if (event.target.closest('a') && platformMenu.getAttribute('aria-expanded') === 'true') {
+    setPlatformMenu(false);
+  }
+});
+platformMenu.closest('nav').addEventListener('keydown', function (event) {
+  if (event.key === 'Escape' && platformMenu.getAttribute('aria-expanded') === 'true') {
+    setPlatformMenu(false);
+    platformMenu.focus();
+  }
+});
+document.documentElement.classList.add('site-nav-ready');
+platformMenu.hidden = false;
+
 function buildSteps() {
   stepsEl.innerHTML = '';
   PG.stages.slice(1).forEach(function (s, i) {
-    const el = document.createElement('div');
+    const el = document.createElement('button');
+    el.type = 'button';
     el.className = 'pg-step';
-    el.innerHTML = '<div class="tick">✓</div><div><div class="lb"></div><div class="dt"></div></div>';
+    el.innerHTML = '<span class="tick" aria-hidden="true">✓</span>' +
+      '<span><span class="lb"></span><span class="dt"></span></span>';
     el.querySelector('.lb').textContent = t('pg.' + s.key + '.label', s.label);
     el.querySelector('.dt').textContent = t('pg.' + s.key + '.detail', s.detail);
     el.addEventListener('click', function () {
@@ -1836,9 +1917,11 @@ function buildSteps() {
 function render() {
   Array.prototype.forEach.call(stepsEl.children, function (el, i) {
     el.classList.toggle('on', i < level);
+    el.setAttribute('aria-pressed', String(i < level));
   });
   const stage = PG.stages[level];
   const n = stage.denyCount;
+  renderProof(stage);
 
   badgeEl.textContent = n === 0
     ? t('ui.passed', 'passed')
@@ -1919,6 +2002,7 @@ try {
   if (/^es\b/i.test(navigator.language || '')) initial = 'es';
 }
 applyLang(initial);
+document.getElementById('proofInteractive').hidden = false;
 </script>
 <!-- ==================== POLICY GATE PANEL — Touchpoint 3 (PRD §5) ==================== -->
 <div class="pg-overlay" id="pg-overlay" aria-hidden="true"></div>
