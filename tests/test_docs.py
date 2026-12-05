@@ -428,8 +428,9 @@ class TestHeroStatTiles(unittest.TestCase):
     def setUpClass(cls):
         cls.rec = json.loads((ROOT / "outputs/run-record.json").read_text())
         page = read(TEMPLATE)
-        block = page[page.index('<div class="stats">'):]
-        block = block[:block.index("</div>\n</div>")]
+        # The policy endpoints sit in the comparison and the other figures
+        # sit below it. Inspect the full hero to validate all five figures.
+        block = page[page.index('<header class="hero">'):page.index("</header>")]
         cls.tiles = re.findall(
             r'<div class="n [a-z]+">([^<]+)</div><div[^>]*class="k">([^<]+)</div>',
             block)

@@ -924,7 +924,35 @@
     "en": "Policy-Governed Kubernetes case study",
     "es": "Caso de estudio: Kubernetes gobernado por políticas (en inglés)"
   },
+  "proof_menu": {
+    "en": "Sections",
+    "es": "Secciones"
+  },
+  "proof_title": {
+    "en": "Recorded policy results",
+    "es": "Resultados de políticas registrados"
+  },
+  "proof_raw": {
+    "en": "No platform",
+    "es": "Sin plataforma"
+  },
+  "proof_manual": {
+    "en": "Manual controls",
+    "es": "Controles manuales"
+  },
+  "proof_golden": {
+    "en": "Golden path",
+    "es": "Camino dorado"
+  },
+  "proof_findings": {
+    "en": "Explore the policy findings",
+    "es": "Explorar los hallazgos de políticas"
+  },
   "_dynamic": {
+    "proof": {
+      "single": "1 denegación registrada",
+      "count": "{count} denegaciones registradas"
+    },
     "_note": "Strings the page builds in JavaScript. Policy ids stay as-is; the prose around them is translated.",
     "pg": {
       "raw": {
